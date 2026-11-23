@@ -46,6 +46,11 @@ public class RoomManager : MonoBehaviour
     {
         totalFire++;
     }
+    
+    // Returns the total number of fires in the entire house
+    public int GetTotalFire() {
+        return totalFire;
+    }
 
     /// <summary>
     /// Finds the closest accessible room excluding the current room.
@@ -72,5 +77,5 @@ public class RoomManager : MonoBehaviour
         }
 
         return closestRoom;
-    }
+    } 
 }

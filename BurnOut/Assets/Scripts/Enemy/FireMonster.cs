@@ -198,7 +198,7 @@ public class FireMonster : Enemy, IDespawnNotifier
             {
                 bool reserved = currentRoom.ReservePresetPatrolPoints(this);
 
-                // If room preset reservation failed (full or unassigned), evacuate or generate grid loop fallback
+                // If room preset reservation failed, evacuate or generate grid loop fallback
                 if (!reserved)
                 {
                     Debug.LogWarning($"{gameObject.name} could not reserve preset in {currentRoom.gameObject.name}. Falling back to generated grid loop.");

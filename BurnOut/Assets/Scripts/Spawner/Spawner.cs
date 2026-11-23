@@ -40,6 +40,9 @@ public class SpawnData
 /// </summary>
 public class Spawner : Enemy
 {
+    [Header("Make sure this is assigned in inspector")]
+    public MonsterManager monsterManager;
+
     [Header("Make sure enemy spawn data are given to this specific spawner in INSPECTOR")]
     public List<SpawnData> enemySpawnData;
 
@@ -90,6 +93,7 @@ public class Spawner : Enemy
 
         GameObject prefab; // If this enemy type has multiple subtypes, it needs a method to choose a prefab randomly
 
+        // TODO: Fix this
         if(data.type == EnemyType.FireMonster)
         {
             prefab = data.prefabs[0];   // Really JUST FOR NOW :) Since there is only one subtype
@@ -102,12 +106,19 @@ public class Spawner : Enemy
         // Instantiate enemy using pool - recycle if there are enemies not being used
         GameObject obj = enemyPool.Get(prefab);
 
+        // TODO: Fix placements to be random
         // JUST FOR NOW - we can have functions to create spawn points dependent on different types of enemies
         Vector3 temp = transform.position;
         temp.x += 1.0f;
         temp.y = 0.37f;
         temp.z -= 1.0f;
         obj.transform.position = temp;
+
+        // TODO: For now... make this work for multiple monsters 
+        // if we are having several types
+        // Assign player transform to individual enemies
+        FireMonster monsterScript = obj.GetComponent<FireMonster>();
+        monsterScript.player = monsterManager.GetPlayerTransform();
 
         IDespawnNotifier notifier;
 
@@ -119,6 +130,7 @@ public class Spawner : Enemy
             {
                 data.activeCount--;
                 enemyPool.Return(prefab, obj);
+                monsterManager.RemoveMonster(); // Decrease monster count in monster manager
                 notifier.OnDespawn -= OnDespawnHandler;
             };
 
@@ -130,6 +142,8 @@ public class Spawner : Enemy
         }
 
         data.activeCount++; // Increase active count
+
+        monsterManager.AddMonster();    // Add monster so monster manager knows about this as well. 
     }
 }
 
