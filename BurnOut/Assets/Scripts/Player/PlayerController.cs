@@ -69,17 +69,20 @@ public class PlayerController : MonoBehaviour
             }
         }
         
-        if (direction == Vector3.zero && !gun.firing)
-        {
-            return;
+        // Debug.Log($"Gun is Null: {gun == null}");
+
+        if(gun != null){
+            if (direction == Vector3.zero && !gun.firing)
+            {
+              return;
+            }
+            if (gun.firing)
+            {
+                velocity += (-transform.forward * recoilMultiplier);
+            }
         }
-
-
         velocity = direction.normalized * speed;
-        if (gun.firing)
-        {
-            velocity += (-transform.forward * recoilMultiplier);
-        }
+        
         position += velocity * deltaTime;
         rb.MovePosition(position);
 

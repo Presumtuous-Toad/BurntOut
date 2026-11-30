@@ -499,6 +499,17 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &2523475 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+  m_PrefabInstance: {fileID: 996741171}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22227ad4b7f04db99eedcdde3098925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
 --- !u!43 &3502101
 Mesh:
   m_ObjectHideFlags: 0
@@ -17387,6 +17398,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+      propertyPath: monsterManager
+      value: 
+      objectReference: {fileID: 478993326}
     - target: {fileID: 8353532883269688554, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
       propertyPath: m_Name
       value: Spawner (3)
@@ -20782,6 +20797,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5217970125369447050, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
   m_PrefabInstance: {fileID: 476526458}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &478993325
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 478993327}
+  - component: {fileID: 478993326}
+  m_Layer: 0
+  m_Name: Monster Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &478993326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478993325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ae673e76fccdc4ca345de9b7313388, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterManager
+  playerTransform: {fileID: 1730405009}
+  spawners:
+  - {fileID: 1885173713}
+  - {fileID: 672160677}
+  - {fileID: 2523475}
+  - {fileID: 1153782284}
+  - {fileID: 1928828961}
+--- !u!4 &478993327
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478993325}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.23529, y: 0.00001, z: 82.88945}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &479969267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28640,6 +28706,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &672160677 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+  m_PrefabInstance: {fileID: 908541272}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22227ad4b7f04db99eedcdde3098925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
 --- !u!1001 &679345786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40889,6 +40966,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+      propertyPath: monsterManager
+      value: 
+      objectReference: {fileID: 478993326}
     - target: {fileID: 8353532883269688554, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
       propertyPath: m_Name
       value: Spawner (1)
@@ -43545,6 +43626,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+      propertyPath: monsterManager
+      value: 
+      objectReference: {fileID: 478993326}
     - target: {fileID: 8353532883269688554, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
       propertyPath: m_Name
       value: Spawner (2)
@@ -51865,6 +51950,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7522496570609496284, guid: b0ae154d7b1f7dd4c9513436a6281934, type: 3}
   m_PrefabInstance: {fileID: 1150349454}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1153782284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+  m_PrefabInstance: {fileID: 399000253}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22227ad4b7f04db99eedcdde3098925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
 --- !u!1001 &1165903730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66222,6 +66318,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+      propertyPath: monsterManager
+      value: 
+      objectReference: {fileID: 478993326}
     - target: {fileID: 8353532883269688554, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
       propertyPath: m_Name
       value: Spawner
@@ -69188,6 +69288,52 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1556947107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1556947109}
+  - component: {fileID: 1556947108}
+  m_Layer: 0
+  m_Name: Scene Transition Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1556947108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556947107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396820b1ff5be744b9112000428d47b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
+  roomMngr: {fileID: 1089096457}
+  monsterMngr: {fileID: 478993326}
+--- !u!4 &1556947109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556947107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.23529, y: 0.00001, z: 82.88945}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1557505304
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70070,6 +70216,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+      propertyPath: monsterManager
+      value: 
+      objectReference: {fileID: 478993326}
     - target: {fileID: 8353532883269688554, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
       propertyPath: m_Name
       value: Spawner (4)
@@ -83839,6 +83989,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3049377647288674954, guid: 48b3604c9a29f43c08bf11b28c4d6db2, type: 3}
   m_PrefabInstance: {fileID: 1876912813}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1885173713 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+  m_PrefabInstance: {fileID: 1530424951}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22227ad4b7f04db99eedcdde3098925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
 --- !u!43 &1885189913
 Mesh:
   m_ObjectHideFlags: 0
@@ -87437,6 +87598,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
   m_PrefabInstance: {fileID: 1928531446}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1928828961 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2013367786543780673, guid: 0ff251a07ec8f4ef9954e5819d2a0686, type: 3}
+  m_PrefabInstance: {fileID: 1563605565}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22227ad4b7f04db99eedcdde3098925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
 --- !u!43 &1931049323
 Mesh:
   m_ObjectHideFlags: 0
@@ -99814,3 +99986,5 @@ SceneRoots:
   - {fileID: 908541272}
   - {fileID: 996741171}
   - {fileID: 620016294}
+  - {fileID: 1556947109}
+  - {fileID: 478993327}

@@ -7,8 +7,8 @@ using UnityEngine.SceneManagement;
 public class SceneTransition : MonoBehaviour
 {
     [Header("Ensure these two fields are assigned in the inspector")]
-    RoomManager roomMngr;
-    MonsterManager monsterMngr;
+    public RoomManager roomMngr;
+    public MonsterManager monsterMngr;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
