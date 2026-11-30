@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7617917884703651829}
   - component: {fileID: 1277404170350792013}
   - component: {fileID: 2013367786543780673}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawner
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -132,6 +132,7 @@ MonoBehaviour:
   <dmgCooldown>k__BackingField: 0.02
   <timeSinceDmg>k__BackingField: 0
   <Health>k__BackingField: 30
+  monsterManager: {fileID: 0}
   enemySpawnData:
   - type: 0
     prefabs:

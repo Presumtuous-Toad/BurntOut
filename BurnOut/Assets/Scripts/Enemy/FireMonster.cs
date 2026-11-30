@@ -45,6 +45,15 @@ public class FireMonster : Enemy, IDespawnNotifier
     private float pauseTimer = 0f;
     private bool isPausingBetweenLoops = false;
 
+    [Header("Collision Response")]
+    private Vector3 bounceVelocity;
+    private float bounceForce = 6f;
+    private float bounceDamping = 10f;
+
+    // Testing
+    private Vector3 instantPushOffset;
+    [SerializeField] private float pushBackDistance = 0.3f;
+
     public event System.Action OnDespawn;   // Despawn Action
 
     protected override void Start()
@@ -272,13 +281,13 @@ public class FireMonster : Enemy, IDespawnNotifier
             bool pathSuccess = RequestPathTo(targetCenter);
             if (!pathSuccess)
             {
-                // TODO: Then it needs to try and find it again or stay in this room
+                // TODO: Priority 2 - Then it needs to try and find it again or stay in this room
                 Debug.LogError($"{gameObject.name} failed to find path to evac room center {targetCenter}!");
             }
         }
         else
         {
-            // TODO: Then it needs to stay at this room and patrol
+            // TODO: Priority 1 - Then it needs to stay at this room and patrol
             Debug.LogWarning($"{gameObject.name} could not find any accessible target room to evacuate to!");
         }
     }
@@ -360,7 +369,7 @@ public class FireMonster : Enemy, IDespawnNotifier
                 currentPatrolIndex = nextIndex;
                 bool success = RequestPathTo(patrolPoints[currentPatrolIndex]);
 
-                // If this point failed pathing (e.g. Y offset or wall snag), 
+                // If this point failed pathing, 
                 // skip it immediately so the monster doesn't get stuck forever!
                 int safetyCounter = 0;
                 while (!success && safetyCounter < patrolPoints.Count)
@@ -517,7 +526,12 @@ public class FireMonster : Enemy, IDespawnNotifier
 
         // Move Position horizontally
         Vector3 nextPos = Vector3.MoveTowards(currentPos, targetPos, moveSpeed * Time.fixedDeltaTime);
-        rb.MovePosition(nextPos);
+        
+        // Testing
+        rb.MovePosition(nextPos + instantPushOffset);
+        instantPushOffset = Vector3.zero;
+
+        // rb.MovePosition(nextPos);
 
         // Horizontal Distance Check (Ignore vertical height variations)
         float horizontalDistance = Vector3.Distance(
@@ -571,5 +585,24 @@ public class FireMonster : Enemy, IDespawnNotifier
             }
         }
         return false;
+    }
+
+    // ** Manual Collision Response
+   
+    // Bounce off each other
+    private void OnCollisionEnter(Collision collision)
+    {
+        Vector3 normal = collision.GetContact(0).normal;
+        normal.y = 0f;  // To Keep movement grounded
+        // bounceVelocity += normal.normalized * bounceForce;
+        instantPushOffset += normal.normalized * pushBackDistance;
+    }
+
+    // Push out each other if bouncing into each other repeatedly
+    private void OnCollisionStay(Collision collision)
+    {
+        Vector3 normal = collision.GetContact(0).normal;
+        normal.y = 0f;
+        bounceVelocity += normal.normalized * (bounceForce * 0.5f * Time.fixedDeltaTime);
     }
 }
