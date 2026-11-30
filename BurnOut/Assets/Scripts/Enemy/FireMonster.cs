@@ -272,11 +272,13 @@ public class FireMonster : Enemy, IDespawnNotifier
             bool pathSuccess = RequestPathTo(targetCenter);
             if (!pathSuccess)
             {
+                // TODO: Then it needs to try and find it again or stay in this room
                 Debug.LogError($"{gameObject.name} failed to find path to evac room center {targetCenter}!");
             }
         }
         else
         {
+            // TODO: Then it needs to stay at this room and patrol
             Debug.LogWarning($"{gameObject.name} could not find any accessible target room to evacuate to!");
         }
     }
@@ -422,7 +424,7 @@ public class FireMonster : Enemy, IDespawnNotifier
         Vector3 validStartPos = transform.position;
         if (!startNode.walkable)
         {
-            Debug.LogWarning($"Start position {transform.position} is UNWALKABLE! Finding nearest walkable node...");
+            Debug.LogWarning($"Start position {transform.position} is UNWALKABLE!");
             Node nearestStart = GetNearestWalkableNode(startNode);
             if (nearestStart != null) validStartPos = nearestStart.worldPosition;
             else return false;

@@ -171,7 +171,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -805,6 +805,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3564,6 +3568,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -4619,6 +4627,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -5627,6 +5639,10 @@ PrefabInstance:
     - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
@@ -6678,7 +6694,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -7859,6 +7875,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9540,7 +9560,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -9920,7 +9940,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -10275,6 +10295,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14112,6 +14136,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2
@@ -14982,7 +15010,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -15890,6 +15918,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2
@@ -16267,6 +16299,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17022,7 +17058,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -19717,6 +19753,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6988479501875113950, guid: 552ed436d94583748badd88c7843b25f, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20154,6 +20194,10 @@ PrefabInstance:
     - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
@@ -20876,6 +20920,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14
@@ -21274,7 +21322,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -22609,6 +22657,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4
@@ -23007,7 +23059,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -23718,6 +23770,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24733,7 +24789,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -26572,7 +26628,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -26939,6 +26995,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27624,6 +27684,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14
@@ -28200,7 +28264,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -30838,6 +30902,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -31881,6 +31949,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35081,6 +35153,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14
@@ -36387,7 +36463,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -36767,7 +36843,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -37703,7 +37779,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -39792,7 +39868,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -45307,7 +45383,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -45844,6 +45920,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -46593,6 +46673,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -47169,7 +47253,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -47706,6 +47790,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49377,7 +49465,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -49757,7 +49845,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -55947,6 +56035,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -56320,6 +56412,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -57968,7 +58064,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -58984,7 +59080,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -60190,7 +60286,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -61549,6 +61645,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -63802,6 +63902,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4
@@ -64556,7 +64660,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -65942,7 +66046,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -68256,7 +68360,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -69366,6 +69470,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12
@@ -70009,7 +70117,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -71011,7 +71119,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -72117,7 +72225,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -73602,6 +73710,10 @@ PrefabInstance:
     - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
@@ -75301,7 +75413,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -76686,6 +76798,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -80136,7 +80252,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -80543,6 +80659,10 @@ PrefabInstance:
     - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705674077520756718, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7938930255382282926, guid: bc8de111b2f9463498279bbe207af7b9, type: 3}
       propertyPath: m_Mesh
@@ -83021,6 +83141,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -86896,6 +87020,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4
@@ -88170,6 +88298,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -90907,7 +91039,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -93268,6 +93400,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -96467,7 +96603,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -96826,6 +96962,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -97237,7 +97377,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -97703,7 +97843,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -98058,6 +98198,10 @@ PrefabInstance:
     - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_Convex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821236445146792167, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8965676737073739725, guid: 2aef0cea49beb4f4ab3941bca3f2b2ed, type: 3}
       propertyPath: m_LocalPosition.x
