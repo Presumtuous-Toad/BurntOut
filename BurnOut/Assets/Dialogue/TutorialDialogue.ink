@@ -14,8 +14,6 @@ Yeah #name: Rookie #portrait: player_neutral
 #name: Mentor #portrait: mentor_neutral
     So why fire fighting?
     -> q2
-* [Perchance...]
-Perchance... #name: Rookie #portrait: player_neutral
 #name: Mentor #portrait: mentor_neutral
 Right, so why fire fighting?
     -> q2
@@ -52,25 +50,26 @@ I'll try my best...
 // after running out of water
 #name: Mentor #portrait: mentor_neutral #canvas: default
 Ha! Out of water already? 
-Haul that fire hydrant over here and fill 'er up!
+Move to the next room to find a fire hydrant to fill'er up!
+Here's a old timers tip, you can move the hydrant for refilling in a pinch.  
 -> DONE
 
 === targets50 ===
 #name: Mentor #portrait: mentor_neutral #canvas: pop_up
 Good enough, I suppose...
-Through that door will be your final challenge...
+Move to the next room to fill up your tank before the final challenge...
 -> DONE
 
 === targets75 ===
 #name: Mentor #portrait: mentor_neutral #canvas: pop_up
 Not too shabby!
-Through that door will be your final challenge...
+Move to the next room to fill up your tank before the final challenge...
 -> DONE
 
 === targets100 ===
 #name: Mentor #portrait: mentor_neutral #canvas: pop_up
 Great work! 
-Through that door will be your final challenge...
+Move to the next room to fill up your tank before the final challenge...
 -> DONE
 
 === chair === 

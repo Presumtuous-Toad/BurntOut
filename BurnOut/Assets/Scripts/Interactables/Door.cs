@@ -9,7 +9,7 @@ public class Door : MonoBehaviour, IInteractable
     public bool isOpen = false;
 
     public GameObject Icon { get => interactIcon; }
-    public bool CanInteract { get => canInteract; }
+    public bool CanInteract { get => canInteract; set => canInteract = value; }
 
     private void Start()
     {
