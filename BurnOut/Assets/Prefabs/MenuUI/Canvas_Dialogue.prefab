@@ -107,7 +107,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
+    m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_DisabledSprite: {fileID: 0}
@@ -146,6 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3679ad0dbdabf594b8f655c1d93809b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHighlight
+  choiceIndex: 2
   defaultColor: {r: 0, g: 0, b: 0, a: 1}
   highlightedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1952284515657855455
@@ -1253,17 +1254,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4433269021380326184}
-  m_LocalRotation: {x: 0, y: 0, z: 0.033155207, w: 0.9994502}
+  m_LocalRotation: {x: 0, y: 0, z: 0.026176924, w: 0.99965733}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7229431295612724059}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 3.8}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 360, y: -87}
-  m_SizeDelta: {x: -950, y: -249}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 3}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 320, y: -93.82}
+  m_SizeDelta: {x: 330, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4998573341864727304
 CanvasRenderer:
@@ -1293,7 +1294,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Click anywhere to continue . . .
+  m_text: Press space to continue . . .
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1359,7 +1360,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -149.75122, y: 0, z: 0, w: 0}
+  m_margin: {x: 1.5563049, y: 0, z: 0, w: -0.39616394}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1472,7 +1473,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
+    m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_DisabledSprite: {fileID: 0}
@@ -1511,6 +1512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3679ad0dbdabf594b8f655c1d93809b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHighlight
+  choiceIndex: 1
   defaultColor: {r: 0, g: 0, b: 0, a: 1}
   highlightedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6304651016003413094
@@ -1620,7 +1622,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
+    m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 3796a3e6d904742419716a5357e8b8ba, type: 3}
     m_DisabledSprite: {fileID: 0}
@@ -1659,6 +1661,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3679ad0dbdabf594b8f655c1d93809b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHighlight
+  choiceIndex: 0
   defaultColor: {r: 0, g: 0, b: 0, a: 1}
   highlightedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6459458897604861054
@@ -1976,7 +1979,7 @@ MonoBehaviour:
   - {fileID: 6304651016003413094}
   - {fileID: 5614355174518411644}
   - {fileID: 1183676495267115156}
-  progressInput: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  progressInput: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   letterWaitTime: 0.02
   autoToggleInput: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   autoAdvance: 0
