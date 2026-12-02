@@ -31,19 +31,19 @@ public class TutorialManager : MonoBehaviour
 
     [Header("Remove at Start of Phase")]
     public List<GameObject> Chair_RemoveItems;
+    public Door reloadDoor;
+    public Door firetruckDoor;
 
     [Header("Standee Count Info")]
     public int standeeTotal;
     private int standeeKnocked = 0;
     public string knock50_Path;
-    public string knock75_Path;
     public string knock100_Path;
-    private int trackRanDialogue = 0; // so dialouge only runs once 0 = run 50, 1 = run 75, 2 = run 100
+    private int trackRanDialogue = 0; // so dialouge only runs once 0 = run 50, 2 = run 100
 
     [Header("Special Move next Phase")]
     public GunController ammoCheck;
     public GameObject fireGone;
-    public InputActionReference reloadAction;
 
     [SerializeField] private TutorialPhases currentPhase = TutorialPhases.Move;
 
@@ -74,7 +74,13 @@ public class TutorialManager : MonoBehaviour
         // check if ammo reached 0 then move to next phase
         if (currentPhase == TutorialPhases.Shoot && ammoCheck.ammo <= 0)
         {
-            Debug.Log("ammo " + ammoCheck.ammo);
+            reloadDoor.CanInteract = true;
+            NextPhase();
+        }
+
+        // if picked up fire hydrant move to next phase
+        if(currentPhase == TutorialPhases.Reload && FireHydrant.isHydrantPickedUp )
+        {
             NextPhase();
         }
 
@@ -87,18 +93,14 @@ public class TutorialManager : MonoBehaviour
         // run knock standee dialogue 
         if ((int)currentPhase >= (int)TutorialPhases.Shoot)
         {
-            if (standeeKnocked == standeeTotal && trackRanDialogue == 2)
+            if (standeeKnocked == standeeTotal && trackRanDialogue == 1)
             {
                 trackRanDialogue++;
                 DialogueManager.Instance.JumpToSentenceInStory(Tutorial_Json, knock100_Path);
             }
-            else if (standeeKnocked >= standeeTotal * 0.75 && trackRanDialogue == 1)
-            {
-                trackRanDialogue++;
-                DialogueManager.Instance.JumpToSentenceInStory(Tutorial_Json, knock75_Path);
-            }
             else if (standeeKnocked >= standeeTotal * 0.50 && trackRanDialogue == 0)
             {
+                reloadDoor.CanInteract = true;
                 trackRanDialogue++;
                 DialogueManager.Instance.JumpToSentenceInStory(Tutorial_Json, knock50_Path, (sender, e) => TurnOn(Shoot_UI));
             }
@@ -183,14 +185,12 @@ public class TutorialManager : MonoBehaviour
     private void ReloadPhase()
     {
         Shoot_UI.SetActive(false);
-        reloadAction.action.started += NextPhase;
 
         DialogueManager.Instance.JumpToSentenceInStory(Tutorial_Json, Reload_Path, (sender, e) => TurnOn(Reload_UI));
     }
 
     private void ChairPhase()
     {
-        reloadAction.action.started -= NextPhase;
         Reload_UI.SetActive(false);
 
         foreach(GameObject item in Chair_RemoveItems)
@@ -203,6 +203,7 @@ public class TutorialManager : MonoBehaviour
 
     private void LeavePhase()
     {
+        firetruckDoor.CanInteract = true;
         DialogueManager.Instance.JumpToSentenceInStory(Tutorial_Json, Leave_Path);
     }
 

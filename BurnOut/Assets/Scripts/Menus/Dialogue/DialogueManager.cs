@@ -17,6 +17,8 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private GameObject[] choices;
     private TextMeshProUGUI[] choicesText;
+    private int currentChoiceIndex;
+    private int prevChoiceIndex;
 
     [Header("Text Settings")]
     [SerializeField] private InputActionReference progressInput;
@@ -138,6 +140,7 @@ public class DialogueManager : MonoBehaviour
         if (displayingChoice)
         {
             progressInput.action.started -= ProgressSentence;
+            MakeChoice(currentChoiceIndex);
             return;
         }
 
@@ -282,6 +285,8 @@ public class DialogueManager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         yield return new WaitForEndOfFrame();
         EventSystem.current.SetSelectedGameObject(choices[0].gameObject);
+        currentChoiceIndex = 0;
+        prevChoiceIndex = -1;
     }
 
     /// <summary>
@@ -359,5 +364,11 @@ public class DialogueManager : MonoBehaviour
                 if(advanceCoroutine != null) StopCoroutine(advanceCoroutine);
             }
         }
+    }
+
+    public void ReselectChoiceIndex(int choiceIndex)
+    {
+        currentChoiceIndex = choiceIndex;
+
     }
 }

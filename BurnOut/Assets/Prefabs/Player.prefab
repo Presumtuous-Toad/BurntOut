@@ -5293,7 +5293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37d49ed82ba906d4ebd4e85d4edfe58d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  normalSpeed: 10
+  normalSpeed: 8
   encumberedSpeed: 5
   recoilMultiplier: 0.75
   layerMask:
