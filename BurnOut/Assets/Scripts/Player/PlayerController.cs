@@ -63,11 +63,6 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if(direction == Vector3.zero)
-        {
-            return;
-        }
-
 
         velocity = direction.normalized * speed;
         position += velocity * deltaTime;
