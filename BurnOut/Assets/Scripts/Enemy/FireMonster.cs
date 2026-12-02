@@ -282,7 +282,7 @@ public class FireMonster : Enemy, IDespawnNotifier
             if (!pathSuccess)
             {
                 // TODO: Priority 2 - Then it needs to try and find it again or stay in this room
-                Debug.LogError($"{gameObject.name} failed to find path to evac room center {targetCenter}!");
+                Debug.LogError($"{gameObject.name} failed to find path to evacuate room center {targetCenter}!");
             }
         }
         else
