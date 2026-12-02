@@ -62,6 +62,7 @@ public class Room : MonoBehaviour
     public delegate void WhenRoomInaccessible();
     public event WhenRoomInaccessible RoomInaccessible;
 
+    // This event is not needed because clearly people do not want monsters walking into cleared rooms
     // TODO: Event to trigger when amount of fire is under maximum fire --> Room accessible again 
     public delegate void WhenRoomAccessible();
     public event WhenRoomAccessible  RoomAccessible;
