@@ -39,7 +39,8 @@ public class RoomManager : MonoBehaviour
 
     public void RemoveTotalFire()
     {
-        totalFire--;
+        if(totalFire > 0)
+            totalFire--;
     }
 
     public void AddTotalFire()
