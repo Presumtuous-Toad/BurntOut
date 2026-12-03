@@ -26,6 +26,7 @@ public class FireMonster : Enemy, IDespawnNotifier
     public List<Vector3> patrolPoints = new List<Vector3>();
     private int currentPatrolIndex = 0;
 
+    // State Changes
     public enum MonsterBehavior
     {
         Patrol,
@@ -33,6 +34,7 @@ public class FireMonster : Enemy, IDespawnNotifier
         ChangingRoom
     }
 
+    [Header("State control")]
     public MonsterBehavior currentBehavior;
 
     [Header("Fire Spawning")]
@@ -45,12 +47,7 @@ public class FireMonster : Enemy, IDespawnNotifier
     private float pauseTimer = 0f;
     private bool isPausingBetweenLoops = false;
 
-    [Header("Collision Response")]
-    private Vector3 bounceVelocity;
-    private float bounceForce = 6f;
-    private float bounceDamping = 10f;
-
-    // Testing
+    [Header("Collision Reaction")]
     private Vector3 instantPushOffset;
     [SerializeField] private float pushBackDistance = 0.3f;
 
@@ -524,16 +521,36 @@ public class FireMonster : Enemy, IDespawnNotifier
             rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, Time.fixedDeltaTime * 10f));
         }
 
-        // Move Position horizontally
+        // Calculate desired step and separation push from other monsters
         Vector3 nextPos = Vector3.MoveTowards(currentPos, targetPos, moveSpeed * Time.fixedDeltaTime);
-        
-        // Testing
-        rb.MovePosition(nextPos + instantPushOffset);
+        Vector3 moveStep = nextPos - currentPos;
+        Vector3 totalDisplacement = moveStep + Vector3.ClampMagnitude(instantPushOffset, 0.25f);
         instantPushOffset = Vector3.zero;
 
-        // rb.MovePosition(nextPos);
+        // Sweep test using obstacle mask
+        float moveDist = totalDisplacement.magnitude;
+        if(moveDist > 0.0001f)
+        {
+            if(rb.SweepTest(totalDisplacement.normalized, out RaycastHit hit, moveDist, QueryTriggerInteraction.Ignore))
+            {
+                // Only have sliding or blocking response when hit object is in obstacle mask
+                if(((1 << hit.collider.gameObject.layer) & obstacleMask) != 0)
+                {
+                    Vector3 slide = Vector3.ProjectOnPlane(totalDisplacement, hit.normal);
+                    rb.MovePosition(currentPos + slide);
+                }
+                else
+                {
+                    rb.MovePosition(currentPos + totalDisplacement);
+                }
+            }
+            else
+            {
+                rb.MovePosition(currentPos + totalDisplacement);
+            }
+        }
 
-        // Horizontal Distance Check (Ignore vertical height variations)
+        // Horizontal Distance Check (Ignore vertical height variations) to progress to next index if necessary
         float horizontalDistance = Vector3.Distance(
             new Vector3(rb.position.x, 0f, rb.position.z),
             new Vector3(targetPos.x, 0f, targetPos.z)
@@ -592,17 +609,43 @@ public class FireMonster : Enemy, IDespawnNotifier
     // Bounce off each other
     private void OnCollisionEnter(Collision collision)
     {
-        Vector3 normal = collision.GetContact(0).normal;
-        normal.y = 0f;  // To Keep movement grounded
-        // bounceVelocity += normal.normalized * bounceForce;
-        instantPushOffset += normal.normalized * pushBackDistance;
+        ApplySeparation(collision, pushBackDistance);
     }
 
     // Push out each other if bouncing into each other repeatedly
     private void OnCollisionStay(Collision collision)
     {
+        ApplySeparation(collision, pushBackDistance * 0.25f);   // Lighter push back force
+    }
+
+    private void ApplySeparation(Collision collision, float strength)
+    {
+        if(collision.contactCount == 0) return;
+
+        // Only push away from other Fire Monsters
+        bool isFireMonster = collision.rigidbody != null ?
+                            collision.rigidbody.TryGetComponent<FireMonster>(out _):
+                            collision.collider.TryGetComponent<FireMonster>(out _);
+
+        if(!isFireMonster) return;
+
         Vector3 normal = collision.GetContact(0).normal;
         normal.y = 0f;
-        bounceVelocity += normal.normalized * (bounceForce * 0.5f * Time.fixedDeltaTime);
+        
+        // Sometimes colliders can return same center (currently monsters are spawned overlapped..)
+        // so guarding against zero length or NaN normals are needed
+        if(float.IsNaN(normal.x) || float.IsNaN(normal.z) || normal.sqrMagnitude < 0.0001f)
+        {
+            // Deterministic fallback push direction based on instance ID
+            float angle = (GetInstanceID() % 360) * Mathf.Deg2Rad;
+            normal = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+        }
+        else
+        {
+            normal.Normalize();
+        }
+
+        // Clamp during accumulation so multiple OnCollisionStay contacts in one frame don't explode to a crazy value
+        instantPushOffset = Vector3.ClampMagnitude(instantPushOffset + normal * strength, 0.25f);
     }
 }
