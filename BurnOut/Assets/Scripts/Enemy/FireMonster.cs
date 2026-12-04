@@ -27,6 +27,7 @@ public class FireMonster : Enemy, IDespawnNotifier
     public List<Vector3> patrolPoints = new List<Vector3>();
     private int currentPatrolIndex = 0;
 
+    // State Changes
     public enum MonsterBehavior
     {
         Patrol,
@@ -34,6 +35,7 @@ public class FireMonster : Enemy, IDespawnNotifier
         ChangingRoom
     }
 
+    [Header("State control")]
     public MonsterBehavior currentBehavior;
 
     [Header("Fire Spawning")]
@@ -46,19 +48,18 @@ public class FireMonster : Enemy, IDespawnNotifier
     private float pauseTimer = 0f;
     private bool isPausingBetweenLoops = false;
 
-    [Header("Collision Response")]
-    private Vector3 bounceVelocity;
-    private float bounceForce = 6f;
-    private float bounceDamping = 10f;
-
-    // Testing
+    [Header("Collision Reaction")]
     private Vector3 instantPushOffset;
     [SerializeField] private float pushBackDistance = 0.3f;
+
+    private float bumpTimer = 0f; 
+    private float skipPatrolPointDelay = 0.6f;  // If monster is colliding for more than 0.6 seconds, clear current path to advance to next patrol point
 
     public event System.Action OnDespawn;   // Despawn Action
 
     protected override void Start()
     {
+        Debug.Log($"I'm missing room");
         animator = GetComponentInChildren<Animator>();
         Debug.Log(animator);
         base.Start();
@@ -85,16 +86,18 @@ public class FireMonster : Enemy, IDespawnNotifier
 
         pathFinding = FindFirstObjectByType<PathFinding>();
         lastFireSpawnPosition = transform.position;
+        instantPushOffset = Vector3.zero;
+        bumpTimer = 0f;
+        isPausingBetweenLoops = false;
+        currentPath.Clear();
+        patrolPoints.Clear();
 
         state = Enemy.EnemyState.Alive;
+        currentBehavior = MonsterBehavior.Patrol;
 
-        if (currentRoom != null || DetectCurrentRoom())
+        if(currentRoom != null || DetectCurrentRoom())
         {
             SetBehavior(MonsterBehavior.Patrol);
-        }
-        else
-        {
-            currentBehavior = MonsterBehavior.Patrol;
         }
     }
 
@@ -285,7 +288,7 @@ public class FireMonster : Enemy, IDespawnNotifier
             if (!pathSuccess)
             {
                 // TODO: Priority 2 - Then it needs to try and find it again or stay in this room
-                Debug.LogError($"{gameObject.name} failed to find path to evac room center {targetCenter}!");
+                Debug.LogError($"{gameObject.name} failed to find path to evacuate room center {targetCenter}!");
             }
         }
         else
@@ -527,24 +530,56 @@ public class FireMonster : Enemy, IDespawnNotifier
             rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, Time.fixedDeltaTime * 10f));
         }
 
-        // Move Position horizontally
+        // Calculate desired step and separation push from other monsters
         Vector3 nextPos = Vector3.MoveTowards(currentPos, targetPos, moveSpeed * Time.fixedDeltaTime);
-        
-        // Testing
-        rb.MovePosition(nextPos + instantPushOffset);
+        Vector3 moveStep = nextPos - currentPos;
+        Vector3 totalDisplacement = moveStep + Vector3.ClampMagnitude(instantPushOffset, 0.25f);
         instantPushOffset = Vector3.zero;
 
-        // rb.MovePosition(nextPos);
+        // Sweep test using obstacle mask
+        float moveDist = totalDisplacement.magnitude;
+        if(moveDist > 0.0001f)
+        {
+            Vector3 targetStepPos = currentPos + totalDisplacement;
+
+            // Check if destination overlaps with any solid obj
+            bool hitsWallAtDest = Physics.CheckSphere(targetStepPos + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore);
+
+            if (hitsWallAtDest)
+            {
+                // Try sliding along X or Z 
+                Vector3 stepX = new Vector3(totalDisplacement.x, 0f, 0f);
+                Vector3 stepZ = new Vector3(0f, 0f, totalDisplacement.z);
+
+                if (!Physics.CheckSphere(currentPos + stepX + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore))
+                {
+                    rb.MovePosition(currentPos + stepX);
+                }
+                else if (!Physics.CheckSphere(currentPos + stepZ + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore))
+                {
+                    rb.MovePosition(currentPos + stepZ);
+                }
+
+                // otherwise just stay at current position
+            }
+            else
+            {
+                rb.MovePosition(targetStepPos);
+            }
+        }
 
         // animate
-        float animationVelX = Vector3.Dot(dirToTarget.normalized, transform.forward);
-        float animationVelZ = Vector3.Dot(dirToTarget.normalized, transform.right);
-        Debug.Log("Animation velocity: "+ animationVelX + ", " + animationVelZ);
+        if(animator != null)
+        {
+            float animationVelX = Vector3.Dot(dirToTarget.normalized, transform.forward);
+            float animationVelZ = Vector3.Dot(dirToTarget.normalized, transform.right);
+            // Debug.Log("Animation velocity: "+ animationVelX + ", " + animationVelZ);
 
-        animator.SetFloat("VelocityX", animationVelX, 0.1f, Time.fixedDeltaTime);
-        animator.SetFloat("VelocityZ", animationVelZ, 0.1f, Time.fixedDeltaTime);
+            animator.SetFloat("VelocityX", animationVelX, 0.1f, Time.fixedDeltaTime);
+            animator.SetFloat("VelocityZ", animationVelZ, 0.1f, Time.fixedDeltaTime);
+        }
 
-        // Horizontal Distance Check (Ignore vertical height variations)
+        // Horizontal Distance Check (Ignore vertical height variations) to advance movement
         float horizontalDistance = Vector3.Distance(
             new Vector3(rb.position.x, 0f, rb.position.z),
             new Vector3(targetPos.x, 0f, targetPos.z)
@@ -578,7 +613,8 @@ public class FireMonster : Enemy, IDespawnNotifier
 
     private bool DetectCurrentRoom()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f, ~0, QueryTriggerInteraction.Collide);
+        Vector3 halfExtents = new Vector3(1.0f, 5.0f, 1.0f);
+        Collider[] hits = Physics.OverlapBox(transform.position, halfExtents, Quaternion.identity, ~0, QueryTriggerInteraction.Collide);
         
         foreach (var hit in hits)
         {
@@ -603,17 +639,70 @@ public class FireMonster : Enemy, IDespawnNotifier
     // Bounce off each other
     private void OnCollisionEnter(Collision collision)
     {
-        Vector3 normal = collision.GetContact(0).normal;
-        normal.y = 0f;  // To Keep movement grounded
-        // bounceVelocity += normal.normalized * bounceForce;
-        instantPushOffset += normal.normalized * pushBackDistance;
+        ApplySeparation(collision, pushBackDistance);
     }
 
     // Push out each other if bouncing into each other repeatedly
     private void OnCollisionStay(Collision collision)
     {
+        ApplySeparation(collision, pushBackDistance * 0.25f);   // Lighter push back force
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        bool isFireMonster = collision.rigidbody != null ?
+                            collision.rigidbody.TryGetComponent<FireMonster>(out _):
+                            collision.collider.TryGetComponent<FireMonster>(out _);
+
+        if(isFireMonster)   // If colliding with another fire monster
+        {
+            bumpTimer = 0f;
+        }
+    }
+
+    private void ApplySeparation(Collision collision, float strength)
+    {
+        if(collision.contactCount == 0) return;
+
+        // Only push away from other Fire Monsters
+        bool isFireMonster = collision.rigidbody != null ?
+                            collision.rigidbody.TryGetComponent<FireMonster>(out _):
+                            collision.collider.TryGetComponent<FireMonster>(out _);
+
+        if(!isFireMonster) return;
+
         Vector3 normal = collision.GetContact(0).normal;
         normal.y = 0f;
-        bounceVelocity += normal.normalized * (bounceForce * 0.5f * Time.fixedDeltaTime);
+        
+        // Sometimes colliders can return same center (currently monsters are spawned overlapped..)
+        // so guarding against zero length or NaN normals are needed
+        if(float.IsNaN(normal.x) || float.IsNaN(normal.z) || normal.sqrMagnitude < 0.0001f)
+        {
+            // Deterministic fallback push direction based on instance ID
+            float angle = (GetInstanceID() % 360) * Mathf.Deg2Rad;
+            normal = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+        }
+        else
+        {
+            normal.Normalize();
+        }
+
+        // Rightward side step along with backward push
+        Vector3 sidestep = Vector3.Cross(Vector3.up, normal);
+        Vector3 steerDir = (normal * 0.6f + sidestep * 0.8f).normalized;
+
+        // Clamp during accumulation so multiple OnCollisionStay contacts in one frame don't explode to a crazy value
+        instantPushOffset = Vector3.ClampMagnitude(instantPushOffset + steerDir * strength, 0.25f);
+
+        // Track continuous bumping and go to next patrol point if continuous collision happens for too long
+        if(currentBehavior == MonsterBehavior.Patrol)
+        {
+            bumpTimer += Time.fixedDeltaTime;
+            if(bumpTimer >= skipPatrolPointDelay)
+            {
+                bumpTimer = 0f;
+                currentPath.Clear();    // Next patrol point is pursued in ProcessPatrolState()
+            }
+        }
     }
 }

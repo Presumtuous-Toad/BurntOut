@@ -31,7 +31,7 @@ public class PathFinding : MonoBehaviour
         // TEMPORARY
         // Since in current implementations, each monster shares the same nodes, 
         // the shared resources should be reset manually when the function is called
-        // This will be an issue if the process is run over multiple frames or if there are more than 20 enemies.
+        // This will be an issue if the process is run over multiple frames or if there are too much enemies.
         // ------------------------------------------------
         grid.ResetGridNodes();
 

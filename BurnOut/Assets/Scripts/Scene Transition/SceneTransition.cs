@@ -31,6 +31,6 @@ public class SceneTransition : MonoBehaviour
     }
 
     private bool isLevelCleared() {
-        return ((roomMngr.GetTotalFire() + monsterMngr.GetTotalMonsters()) == 0);
+        return ((roomMngr.GetTotalFire() == 0) && (monsterMngr.GetTotalMonsters() == 0));
     }
 }
