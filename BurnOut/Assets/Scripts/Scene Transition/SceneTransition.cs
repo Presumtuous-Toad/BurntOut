@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,7 +22,11 @@ public class SceneTransition : MonoBehaviour
     void Update()
     {
         if(isLevelCleared()) {
-            SceneManager.LoadScene("WinScreen");
+            PlayerHealth health = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerHealth>();
+            ScoreData.getHealth(health.currentHealth);
+            Debug.Log(ScoreData.toString());
+            AudioManager.StopAll();
+            SceneManager.LoadScene(4);
         }
     }
 

@@ -12,10 +12,12 @@ public class HouseHealth : MonoBehaviour, IDamageable
 
     private void Start()
     {
+        ScoreData.getStartTime();
         currentHealth = maxHealth;
-
         healthBar.maxValue = maxHealth;
         healthBar.value = currentHealth;
+        AudioManager.PlayLvl1Music();
+        AudioManager.PlayFire();
     }
 
     public void TakeDamage(int damage)
@@ -26,12 +28,16 @@ public class HouseHealth : MonoBehaviour, IDamageable
         // health below 0 play death event 
         if (currentHealth < 0)
         {
+            AudioManager.StopAll();
+
             Death();
         }
     }
 
     public void Death()
     {
+        AudioManager.StopAll();
+        Debug.Log(ScoreData.toString());
         SceneManager.LoadScene(3);
     }
 }

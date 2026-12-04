@@ -8,6 +8,7 @@ public class FireMonster : Enemy, IDespawnNotifier
     public float chasePathUpdateInterval = 0.25f;
     public float waypointThreshold = 0.4f;
 
+    private Animator animator;
     private Rigidbody rb;
     private PathFinding pathFinding;
     private List<Vector3> currentPath = new List<Vector3>();
@@ -58,6 +59,8 @@ public class FireMonster : Enemy, IDespawnNotifier
 
     protected override void Start()
     {
+        animator = GetComponentInChildren<Animator>();
+        Debug.Log(animator);
         base.Start();
     }
 
@@ -553,7 +556,15 @@ public class FireMonster : Enemy, IDespawnNotifier
             }
         }
 
-        // Horizontal Distance Check (Ignore vertical height variations) to progress to next index if necessary
+        // animate
+        float animationVelX = Vector3.Dot(dirToTarget.normalized, transform.forward);
+        float animationVelZ = Vector3.Dot(dirToTarget.normalized, transform.right);
+        Debug.Log("Animation velocity: "+ animationVelX + ", " + animationVelZ);
+
+        animator.SetFloat("VelocityX", animationVelX, 0.1f, Time.fixedDeltaTime);
+        animator.SetFloat("VelocityZ", animationVelZ, 0.1f, Time.fixedDeltaTime);
+
+        // Horizontal Distance Check (Ignore vertical height variations)
         float horizontalDistance = Vector3.Distance(
             new Vector3(rb.position.x, 0f, rb.position.z),
             new Vector3(targetPos.x, 0f, targetPos.z)
