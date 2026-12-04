@@ -16,6 +16,7 @@ public class HouseHealth : MonoBehaviour, IDamageable
         currentHealth = maxHealth;
         healthBar.maxValue = maxHealth;
         healthBar.value = currentHealth;
+        AudioManager.PlayLvl1Music();
     }
 
     public void TakeDamage(int damage)
@@ -26,6 +27,7 @@ public class HouseHealth : MonoBehaviour, IDamageable
         // health below 0 play death event 
         if (currentHealth < 0)
         {
+            AudioManager.StopMusic();
             Death();
         }
     }

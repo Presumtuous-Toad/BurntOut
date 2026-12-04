@@ -65,6 +65,7 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.PlayLvl0Music();
         MovePhase();
     }
 
@@ -87,7 +88,9 @@ public class TutorialManager : MonoBehaviour
         // if fire goes out next phase
         if(currentPhase == TutorialPhases.Chair && !fireGone.activeSelf)
         {
+            AudioManager.PlayAlarmSFX();
             NextPhase();
+            
         }
 
         // run knock standee dialogue 
