@@ -74,6 +74,7 @@ public class GunController : MonoBehaviour
             {
                 ammo = 0;
                 hose.Stop();
+                AudioManager.StopHose();
                 firing = false;
             }
         }
@@ -92,12 +93,13 @@ public class GunController : MonoBehaviour
         {
             firing = true;
             hose.Play();
+            AudioManager.PlayHose();
         }
     }
 
     private void OnHoseStopped(InputAction.CallbackContext context)
     {
-        if(hose.isPlaying) hose.Stop();
+        if(hose.isPlaying) hose.Stop(); AudioManager.StopHose();
         firing = false;
     }
 
