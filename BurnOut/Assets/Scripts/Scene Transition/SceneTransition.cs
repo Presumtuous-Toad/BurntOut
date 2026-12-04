@@ -26,7 +26,7 @@ public class SceneTransition : MonoBehaviour
             ScoreData.getHealth(health.currentHealth);
             Debug.Log(ScoreData.toString());
             AudioManager.StopAll();
-            SceneManager.LoadScene(4);
+            SceneManager.LoadScene("WinScreen");
         }
     }
 
