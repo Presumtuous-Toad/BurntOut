@@ -12,8 +12,8 @@ public class HouseHealth : MonoBehaviour, IDamageable
 
     private void Start()
     {
+        ScoreData.getStartTime();
         currentHealth = maxHealth;
-
         healthBar.maxValue = maxHealth;
         healthBar.value = currentHealth;
         AudioManager.PlayLvl1Music();
@@ -34,6 +34,7 @@ public class HouseHealth : MonoBehaviour, IDamageable
 
     public void Death()
     {
+        Debug.Log(ScoreData.toString());
         SceneManager.LoadScene(3);
     }
 }

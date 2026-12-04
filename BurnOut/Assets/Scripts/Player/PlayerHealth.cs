@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     public int maxHealth = 100;
-    private int currentHealth;
+    public int currentHealth;
     public Slider healthBar;
 
     public int Health { get => currentHealth; set => currentHealth=value; }
@@ -27,6 +27,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         // health below 0 play death event 
         if (currentHealth <= 0)
         {
+            ScoreData.getHealth(0);
             Death();
         }
     }

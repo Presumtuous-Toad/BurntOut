@@ -69,7 +69,7 @@ public class GunController : MonoBehaviour
         if (firing)
         {
             //fixes jittering in ammo slider while at max ammo and under hydrant
-            if (!(FireHydrant.inHydrantRange && ammo == maxAmmo)) ammo--;
+            if (!(FireHydrant.inHydrantRange && ammo == maxAmmo)) ammo--; ScoreData.incrementWater(1.65f*Time.deltaTime);
             if (ammo <= 0)
             {
                 ammo = 0;
