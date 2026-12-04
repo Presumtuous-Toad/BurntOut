@@ -6,9 +6,6 @@ using static Unity.VisualScripting.Member;
 
 public static class AudioManager
 {
-    private class CoroutineRunner : MonoBehaviour { }
-    private static CoroutineRunner runner;
-    private static Coroutine fadeCoroutine;
     private static AudioSource musicSource;
     private static AudioSource fireSource;
     private static AudioSource sfxSource;
@@ -29,8 +26,8 @@ public static class AudioManager
         hoseSource = AM.AddComponent<AudioSource>();
 
         RegisterClip("fireHose", "Audio/firingWaterGun");
-        RegisterClip("onboardingMusic", "Audio/Lvl1BGRMusic");
-        RegisterClip("lvl1Music", "Audio/OnboardingBGRMusic");
+        RegisterClip("onboardingMusic", "Audio/onboarding");
+        RegisterClip("lvl1Music", "Audio/lvl1");
         RegisterClip("fireBGRD", "Audio/roaringFireBGRD");
         RegisterClip("stationAlarm", "Audio/stationAlarm");
 
@@ -71,12 +68,12 @@ public static class AudioManager
 
     public static void StopMusic()
     {
-        musicSource.Stop();
+        if(musicSource.isPlaying) musicSource.Stop();
     }
 
-    public static void PlayFire(string name)
+    public static void PlayFire()
     {
-        if (audioClips.TryGetValue(name, out AudioClip clip))
+        if (audioClips.TryGetValue("fireBGRD", out AudioClip clip))
         {
             fireSource.clip = clip;
             fireSource.Play();
@@ -87,7 +84,7 @@ public static class AudioManager
 
     public static void StopFire()
     {
-        fireSource.Stop();
+       if(fireSource.isPlaying) fireSource.Stop();
     }
 
     public static void PlayAlarmSFX()
@@ -102,7 +99,7 @@ public static class AudioManager
 
     public static void PlayHose()
     {
-        if (audioClips.TryGetValue("firingWater", out AudioClip clip))
+        if (audioClips.TryGetValue("fireHose", out AudioClip clip))
         {
             hoseSource.clip = clip;
             hoseSource.Play();
@@ -111,25 +108,15 @@ public static class AudioManager
 
     public static void StopHose()
     {
-        if (hoseSource == null || !hoseSource.isPlaying) return;
-        if (fadeCoroutine != null) runner.StopCoroutine(fadeCoroutine);
-        fadeCoroutine = runner.StartCoroutine(FadeOutRoutine(hoseSource, .25f));
+        if(hoseSource.isPlaying) hoseSource.Stop();
     }
 
-    private static IEnumerator FadeOutRoutine(AudioSource source, float duration)
+
+    //stops all music and background fire
+    public static void StopAll()
     {
-        float startVolume = source.volume;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            source.volume = Mathf.Lerp(startVolume, 0f, elapsed / duration);
-            yield return null;
-        }
-
-        source.Stop();
-        source.volume = startVolume; // Reset volume for the next time it plays
-        fadeCoroutine = null;
+        StopMusic();
+        StopFire();
     }
+
 }
