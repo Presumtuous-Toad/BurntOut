@@ -1,11 +1,12 @@
 using Ink.Runtime;
-using System.Collections;
-using TMPro;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Runtime.ConstrainedExecution;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -228,14 +229,15 @@ public class DialogueManager : MonoBehaviour
         progressInput.action.started -= ProgressSentence;
         autoToggleInput.action.started -= ToggleAutoAdvance;
 
-        // run listening/clear events (if applicable)
-        OnDialogueComplete?.Invoke(this, EventArgs.Empty);
-        OnDialogueComplete = null;
-
         // turn off dialogue
         dialogueText.text = "";
         DialogueIsPlaying = false;
         dialogueCanvas.SetActive(false);
+
+        // run listening/clear events (if applicable)
+        EventHandler completeEvent = OnDialogueComplete;
+        OnDialogueComplete = null;
+        completeEvent?.Invoke(this, EventArgs.Empty);
     }
 
     private void DisplayChoices()

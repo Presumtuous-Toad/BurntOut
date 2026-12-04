@@ -83,13 +83,8 @@ On it!
 
 === leave === 
 #name: Mentor #portrait: mentor_neutral #canvas: default
-Aha! Now we're cooking with fire!
-Well, water 
-Anyways! You're hired!
-
-// alarm goes off (maybe)
-#name: Mentor #portrait: mentor_neutral #canvas: default
 Oh would you look at that!
-Get to the truck, we've got a fire to put out!
+I guess your hired because we need someone to put out the fire. 
+Get to the truck!
 -> DONE
 

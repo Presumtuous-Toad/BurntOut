@@ -50909,6 +50909,7 @@ MonoBehaviour:
   Reload_Path: reload
   Chair_Path: chair
   Leave_Path: leave
+  Alarm_Path: fireAlarm
   Chair_RemoveItems:
   - {fileID: 1451790915}
   reloadDoor: {fileID: 2025692810}
