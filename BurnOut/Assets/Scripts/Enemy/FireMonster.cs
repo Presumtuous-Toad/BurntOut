@@ -51,6 +51,9 @@ public class FireMonster : Enemy, IDespawnNotifier
     private Vector3 instantPushOffset;
     [SerializeField] private float pushBackDistance = 0.3f;
 
+    private float bumpTimer = 0f; 
+    private float skipPatrolPointDelay = 0.6f;  // If monster is colliding for more than 0.6 seconds, clear current path to advance to next patrol point
+
     public event System.Action OnDespawn;   // Despawn Action
 
     protected override void Start()
@@ -618,6 +621,18 @@ public class FireMonster : Enemy, IDespawnNotifier
         ApplySeparation(collision, pushBackDistance * 0.25f);   // Lighter push back force
     }
 
+    private void OnCollisionExit(Collision collision)
+    {
+        bool isFireMonster = collision.rigidbody != null ?
+                            collision.rigidbody.TryGetComponent<FireMonster>(out _):
+                            collision.collider.TryGetComponent<FireMonster>(out _);
+
+        if(isFireMonster)   // If colliding with another fire monster
+        {
+            bumpTimer = 0f;
+        }
+    }
+
     private void ApplySeparation(Collision collision, float strength)
     {
         if(collision.contactCount == 0) return;
@@ -645,7 +660,22 @@ public class FireMonster : Enemy, IDespawnNotifier
             normal.Normalize();
         }
 
+        // Rightward side step along with backward push
+        Vector3 sidestep = Vector3.Cross(Vector3.up, normal);
+        Vector3 steerDir = (normal * 0.6f + sidestep * 0.8f).normalized;
+
         // Clamp during accumulation so multiple OnCollisionStay contacts in one frame don't explode to a crazy value
-        instantPushOffset = Vector3.ClampMagnitude(instantPushOffset + normal * strength, 0.25f);
+        instantPushOffset = Vector3.ClampMagnitude(instantPushOffset + steerDir * strength, 0.25f);
+
+        // Track continuous bumping and go to next patrol point if continuous collision happens for too long
+        if(currentBehavior == MonsterBehavior.Patrol)
+        {
+            bumpTimer += Time.fixedDeltaTime;
+            if(bumpTimer >= skipPatrolPointDelay)
+            {
+                bumpTimer = 0f;
+                currentPath.Clear();    // Next patrol point is pursued in ProcessPatrolState()
+            }
+        }
     }
 }
