@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 2620865638807337671}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -95, y: 0.49, z: 63.4}
-  m_LocalScale: {x: 1, y: 2.4866, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -149,6 +149,7 @@ MonoBehaviour:
   firePrefab: {fileID: 8314636697169942334, guid: 82b98e9b5f6dce448a61baa923c2e53a, type: 3}
   spawnFireEveryDistance: 3
   loopPauseDuration: 2
+  pushBackDistance: 0.3
 --- !u!54 &2009676583999894389
 Rigidbody:
   m_ObjectHideFlags: 0

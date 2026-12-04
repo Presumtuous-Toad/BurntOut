@@ -110,7 +110,7 @@ public class Spawner : Enemy
         // JUST FOR NOW - we can have functions to create spawn points dependent on different types of enemies
         Vector3 temp = transform.position;
         temp.x += 1.0f;
-        temp.y = 0.37f;
+        temp.y = 0.0f;
         temp.z -= 1.0f;
         obj.transform.position = temp;
 
