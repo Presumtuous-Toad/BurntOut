@@ -25,6 +25,7 @@ public class SceneTransition : MonoBehaviour
             PlayerHealth health = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerHealth>();
             ScoreData.getHealth(health.currentHealth);
             Debug.Log(ScoreData.toString());
+            AudioManager.StopAll();
             SceneManager.LoadScene(4);
         }
     }
