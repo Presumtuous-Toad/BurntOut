@@ -29,8 +29,8 @@ public static class AudioManager
         hoseSource = AM.AddComponent<AudioSource>();
 
         RegisterClip("fireHose", "Audio/firingWaterGun");
-        RegisterClip("lvl1Music", "Audio/Lvl1BGRMusic");
-        RegisterClip("onboardingMusic", "Audio/OnboardingBGRMusic");
+        RegisterClip("onboardingMusic", "Audio/Lvl1BGRMusic");
+        RegisterClip("lvl1Music", "Audio/OnboardingBGRMusic");
         RegisterClip("fireBGRD", "Audio/roaringFireBGRD");
         RegisterClip("stationAlarm", "Audio/stationAlarm");
 
