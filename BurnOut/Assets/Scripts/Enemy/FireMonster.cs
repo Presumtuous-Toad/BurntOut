@@ -59,6 +59,7 @@ public class FireMonster : Enemy, IDespawnNotifier
 
     protected override void Start()
     {
+        Debug.Log($"I'm missing room");
         animator = GetComponentInChildren<Animator>();
         Debug.Log(animator);
         base.Start();
@@ -85,16 +86,18 @@ public class FireMonster : Enemy, IDespawnNotifier
 
         pathFinding = FindFirstObjectByType<PathFinding>();
         lastFireSpawnPosition = transform.position;
+        instantPushOffset = Vector3.zero;
+        bumpTimer = 0f;
+        isPausingBetweenLoops = false;
+        currentPath.Clear();
+        patrolPoints.Clear();
 
         state = Enemy.EnemyState.Alive;
+        currentBehavior = MonsterBehavior.Patrol;
 
-        if (currentRoom != null || DetectCurrentRoom())
+        if(currentRoom != null || DetectCurrentRoom())
         {
             SetBehavior(MonsterBehavior.Patrol);
-        }
-        else
-        {
-            currentBehavior = MonsterBehavior.Patrol;
         }
     }
 
@@ -537,34 +540,46 @@ public class FireMonster : Enemy, IDespawnNotifier
         float moveDist = totalDisplacement.magnitude;
         if(moveDist > 0.0001f)
         {
-            if(rb.SweepTest(totalDisplacement.normalized, out RaycastHit hit, moveDist, QueryTriggerInteraction.Ignore))
+            Vector3 targetStepPos = currentPos + totalDisplacement;
+
+            // Check if destination overlaps with any solid obj
+            bool hitsWallAtDest = Physics.CheckSphere(targetStepPos + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore);
+
+            if (hitsWallAtDest)
             {
-                // Only have sliding or blocking response when hit object is in obstacle mask
-                if(((1 << hit.collider.gameObject.layer) & obstacleMask) != 0)
+                // Try sliding along X or Z 
+                Vector3 stepX = new Vector3(totalDisplacement.x, 0f, 0f);
+                Vector3 stepZ = new Vector3(0f, 0f, totalDisplacement.z);
+
+                if (!Physics.CheckSphere(currentPos + stepX + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore))
                 {
-                    Vector3 slide = Vector3.ProjectOnPlane(totalDisplacement, hit.normal);
-                    rb.MovePosition(currentPos + slide);
+                    rb.MovePosition(currentPos + stepX);
                 }
-                else
+                else if (!Physics.CheckSphere(currentPos + stepZ + Vector3.up * 0.5f, 0.4f, obstacleMask, QueryTriggerInteraction.Ignore))
                 {
-                    rb.MovePosition(currentPos + totalDisplacement);
+                    rb.MovePosition(currentPos + stepZ);
                 }
+
+                // otherwise just stay at current position
             }
             else
             {
-                rb.MovePosition(currentPos + totalDisplacement);
+                rb.MovePosition(targetStepPos);
             }
         }
 
         // animate
-        float animationVelX = Vector3.Dot(dirToTarget.normalized, transform.forward);
-        float animationVelZ = Vector3.Dot(dirToTarget.normalized, transform.right);
-        Debug.Log("Animation velocity: "+ animationVelX + ", " + animationVelZ);
+        if(animator != null)
+        {
+            float animationVelX = Vector3.Dot(dirToTarget.normalized, transform.forward);
+            float animationVelZ = Vector3.Dot(dirToTarget.normalized, transform.right);
+            // Debug.Log("Animation velocity: "+ animationVelX + ", " + animationVelZ);
 
-        animator.SetFloat("VelocityX", animationVelX, 0.1f, Time.fixedDeltaTime);
-        animator.SetFloat("VelocityZ", animationVelZ, 0.1f, Time.fixedDeltaTime);
+            animator.SetFloat("VelocityX", animationVelX, 0.1f, Time.fixedDeltaTime);
+            animator.SetFloat("VelocityZ", animationVelZ, 0.1f, Time.fixedDeltaTime);
+        }
 
-        // Horizontal Distance Check (Ignore vertical height variations)
+        // Horizontal Distance Check (Ignore vertical height variations) to advance movement
         float horizontalDistance = Vector3.Distance(
             new Vector3(rb.position.x, 0f, rb.position.z),
             new Vector3(targetPos.x, 0f, targetPos.z)
@@ -598,7 +613,8 @@ public class FireMonster : Enemy, IDespawnNotifier
 
     private bool DetectCurrentRoom()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f, ~0, QueryTriggerInteraction.Collide);
+        Vector3 halfExtents = new Vector3(1.0f, 5.0f, 1.0f);
+        Collider[] hits = Physics.OverlapBox(transform.position, halfExtents, Quaternion.identity, ~0, QueryTriggerInteraction.Collide);
         
         foreach (var hit in hits)
         {
