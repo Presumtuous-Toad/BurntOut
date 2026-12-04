@@ -112,9 +112,10 @@ public static class AudioManager
     }
 
 
-    //stops all music and background fire
+    //stops all music and background fire and hose
     public static void StopAll()
     {
+        StopHose();
         StopMusic();
         StopFire();
     }
